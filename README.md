@@ -29,7 +29,7 @@ All parameters are driven by **`config.yaml`** (no hardcoded trading logic).
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/YOUR_USERNAME/AI-Stock-Analyst.git
+   git clone https://github.com/sathyannarayan/AI-Stock-Analyst.git
    cd AI-Stock-Analyst
    ```
 
