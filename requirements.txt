@@ -1,0 +1,11 @@
+# AI Stock Trader - dependencies
+# Python 3.10+ recommended (Apple Silicon / MPS)
+
+requests>=2.28.0,<3
+beautifulsoup4>=4.11.0,<5
+PyYAML>=6.0,<7
+kiteconnect>=4.0.0,<5
+transformers>=4.30.0
+torch>=2.0.0
+pandas>=2.0.0,<3
+datasets>=2.14.0,<3

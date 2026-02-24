@@ -1,0 +1,48 @@
+# AI Stock Trader - Configuration
+# All trading logic parameters. Do not hardcode these in scripts.
+
+# --- Capital & Risk ---
+MAX_BUDGET: 100000                    # Maximum capital in INR the bot can deploy
+MAX_ALLOCATION_PER_TRADE: 10          # Percentage of MAX_BUDGET allowed per trade (e.g. 10 = 10%)
+CONFIDENCE_THRESHOLD: 0.90            # Minimum AI sentiment score to trigger a trade (0.0 - 1.0)
+STOP_LOSS_PCT: 1.0                    # Stop loss percentage per trade (e.g. 1.0 = 1%)
+TAKE_PROFIT_PCT: 2.0                  # Take profit percentage per trade (e.g. 2.0 = 2%)
+
+# --- Scraping ---
+SCRAPE_INTERVAL_MINS: 15              # Frequency of news scraping in minutes
+NEWS_URL: "https://www.moneycontrol.com/news/business/stocks/"  # MoneyControl stocks news
+REQUEST_TIMEOUT_SECS: 15              # Network timeout for scraper
+SCRAPER_RETRIES: 3                    # Number of retries on failure
+
+# --- Zerodha Kite Connect ---
+ZERODHA_API_KEY: ""                   # Your Kite Connect API key
+ZERODHA_ACCESS_TOKEN: ""              # Access token (from login flow; refresh as needed)
+ZERODHA_API_SECRET: ""                # API secret for generating request token
+TRADING_SYMBOL: "RELIANCE"            # Default symbol for live trades (e.g. RELIANCE, TATAMOTORS)
+TRADING_EXCHANGE: "NSE"               # Default exchange (NSE | BSE)
+
+# --- MoneyControl archive (for backtest headlines) ---
+ARCHIVE_BASE_URL: "https://www.moneycontrol.com/news/news-all"  # Or /news/business/stocks
+ARCHIVE_MAX_PAGES: 15                  # Listing pages to scrape (page-1, page-2, ...)
+ARCHIVE_FETCH_ARTICLE_DATE: false      # True = fetch each article for publish date (slower)
+ARCHIVE_DELAY_BETWEEN_PAGES: 1.0       # Seconds between listing page requests
+ARCHIVE_ARTICLE_DELAY: 1.2             # Seconds before each article fetch
+
+# --- Backtesting ---
+BACKTEST_SLIPPAGE_PCT: 0.1            # Slippage as percentage (e.g. 0.1 = 0.1%)
+BACKTEST_BROKERAGE_PER_ORDER: 20      # Zerodha brokerage per order in INR (flat)
+BACKTEST_START_DATE: "2024-01-01"     # Backtest start (YYYY-MM-DD)
+BACKTEST_END_DATE: "2024-12-31"       # Backtest end (YYYY-MM-DD)
+
+# --- Training from backtest (AI validation) ---
+FINETUNED_MODEL_PATH: "models/finetuned_finbert"  # Save/load fine-tuned model (empty = use base model)
+TRAIN_PNL_POSITIVE_THRESHOLD: 0.0     # net_pnl > this -> positive label
+TRAIN_PNL_NEGATIVE_THRESHOLD: 0.0     # net_pnl < this -> negative label
+TRAIN_EPOCHS: 3
+TRAIN_BATCH_SIZE: 8
+TRAIN_LEARNING_RATE: 0.00002
+TRAIN_VAL_RATIO: 0.15
+
+# --- Logging ---
+LOG_LEVEL: "INFO"                     # DEBUG | INFO | WARNING | ERROR
+LOG_DIR: "logs"                       # Directory for log files
